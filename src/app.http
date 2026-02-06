@@ -1,0 +1,561 @@
+
+
+### 🔧 BASE SETTINGS
+@baseUrl = http://localhost:3000/api
+
+
+### Save token from response
+@authToken = {{ "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEwMDIsImVtYWlsIjoiam9obi5kb2VAZW1haWwuY29tIiwidXNlclR5cGUiOiJ0ZW5hbnQiLCJpYXQiOjE3Njg4OTA0NjksImV4cCI6MTc2OTQ5NTI2OX0.4MmKcfQrOHih6wa_Up8zhhcGabPhgkRvuc89IxuJknc"}}
+
+### ✅ GET PROFILE (Protected - using token from registration)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{authToken}}
+
+
+### Save new token
+@authToken = {{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEwMDIsImVtYWlsIjoiam9obi5kb2VAZW1haWwuY29tIiwidXNlclR5cGUiOiJ0ZW5hbnQiLCJpYXQiOjE3Njg4OTA1ODMsImV4cCI6MTc2OTQ5NTM4M30.0E5JzKxF8LkUoEHWUjptUP3nvyl-6XIdzf77B4fBEwo"}}
+
+### ✅ CHANGE PASSWORD (Protected)
+POST {{baseUrl}}/change-password
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "SecurePass123",
+  "newPassword": "NewSecurePass456"
+}
+
+### ✅ Register as Owner
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "FirstName": "Peter",
+  "LastName": "Muturi",
+  "Email": "Muigaipeter61@gmail.com",
+  "Password": "123456",
+  "PhoneNumber": "0703551225",
+  "UserType": "admin"
+}
+
+### ✅ Register as Admin
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "FirstName": "Admin",
+  "LastName": "User",
+  "Email": "admin@email.com",
+  "Password": "AdminPass123",
+  "PhoneNumber": "0733444555",
+  "UserType": "admin"
+}
+
+### 👥 USERS API
+
+### Get all users
+GET {{baseUrl}}/User
+
+### Get user by ID
+GET {{baseUrl}}/User/1
+
+### Create new user 
+POST {{baseUrl}}/User
+Content-Type: application/json
+
+{
+  "FirstName": "Pete",
+  "LastName": "Kama",
+  "Email": "pj@gmail.com",
+  "PhoneNumber": "0721001100",
+  "Password": "1234567",
+  "UserType": "tenant"
+}
+
+### Update user
+PUT {{baseUrl}}/User/1
+Content-Type: application/json
+
+{
+  "FirstName": "Peter",
+  "PhoneNumber": "0722002200"
+}
+
+### Delete user 
+DELETE {{baseUrl}}/User/1
+
+### Get users by type
+GET {{baseUrl}}/User?type=owner
+
+### 🏢 PROPERTIES API
+
+
+### Get all properties
+GET {{baseUrl}}/Property
+
+### Get property by ID
+GET {{baseUrl}}/Property/1
+
+### Get properties by owner
+GET {{baseUrl}}/Property/owner/1004
+
+### Create property (Owner only)
+POST {{baseUrl}}/Property
+Content-Type: application/json
+
+{
+  "OwnerID": 1004,
+  "PropertyName": "Sunset Apartments",
+  "Address": "123 Moi Avenue",
+  "City": "Nairobi",
+  "State": "Nairobi County",
+  "ZipCode": "00100"
+}
+
+### Update property
+PUT {{baseUrl}}/Property/1
+Content-Type: application/json
+
+{
+  "PropertyName": "Sunset Luxury Apartments",
+  "City": "Westlands"
+}
+
+### Delete property
+DELETE {{baseUrl}}/properties/1
+
+
+### 🏠 UNITS API
+
+
+### Get all units
+GET {{baseUrl}}/units
+
+### Get available units for rent
+GET {{baseUrl}}/units/available
+
+### Search units with filters
+GET {{baseUrl}}/units/search?minRent=10000&maxRent=50000&bedrooms=2
+
+### Get units by property
+GET {{baseUrl}}/units/property/1
+
+### Get unit by ID
+GET {{baseUrl}}/units/1
+
+### Create unit in property
+POST {{baseUrl}}/units
+Content-Type: application/json
+
+{
+  "PropertyID": 1,
+  "UnitNumber": "A101",
+  "UnitName": "Master Suite",
+  "Bedrooms": 2,
+  "Bathrooms": 2,
+  "MonthlyRent": 35000,
+  "Description": "Spacious 2-bedroom with balcony"
+}
+
+### Update unit
+PUT {{baseUrl}}/units/1
+Content-Type: application/json
+
+{
+  "MonthlyRent": 38000,
+  "IsAvailable": true
+}
+
+### Delete unit
+DELETE {{baseUrl}}/units/1
+
+
+### 📅 BOOKINGS API
+
+
+### Get all bookings
+GET {{baseUrl}}/Booking
+
+### Get booking by ID
+GET {{baseUrl}}/Booking/1
+
+### Get bookings by tenant
+GET {{baseUrl}}/Booking/tenant/3
+
+### Get bookings by unit
+GET {{baseUrl}}/Booking/unit/1
+
+### Create booking request
+POST {{baseUrl}}/Booking
+Content-Type: application/json
+
+{
+  "TenantID": 3,
+  "UnitID": 1,
+  "MoveInDate": "2024-03-01",
+  "MoveOutDate": "2025-02-28",
+  "Notes": "Would like to move in on the 1st"
+}
+
+### Approve booking (Owner/Admin only)
+POST {{baseUrl}}/Booking/1/approve
+Content-Type: application/json
+
+{
+  "ApprovedBy": 2
+}
+
+### Reject booking (Owner/Admin only)
+POST {{baseUrl}}/Booking/1/reject
+Content-Type: application/json
+
+{
+  "ApprovedBy": 2,
+  "Reason": "Credit check failed"
+}
+
+### Update booking
+PUT {{baseUrl}}/Booking/1
+Content-Type: application/json
+
+{
+  "MoveInDate": "2024-03-15",
+  "Notes": "Updated move-in date"
+}
+
+### Delete booking
+DELETE {{baseUrl}}/Booking/1
+
+
+### 📝 LEASES API
+
+
+### Get all leases
+GET {{baseUrl}}/Lease
+
+### Get active leases
+GET {{baseUrl}}/Lease/active
+
+### Get leases by tenant
+GET {{baseUrl}}/Lease/tenant/3
+
+### Get lease by ID
+GET {{baseUrl}}/Lease/1
+
+### Create lease from approved booking
+POST {{baseUrl}}/Lease
+Content-Type: application/json
+
+{
+  "BookingID": 1,
+  "StartDate": "2024-03-01",
+  "EndDate": "2025-02-28",
+  "MonthlyRent": 35000,
+  "SecurityDeposit": 70000
+}
+
+### Update lease
+PUT {{baseUrl}}/Lease/1
+Content-Type: application/json
+
+{
+  "EndDate": "2025-03-31",
+  "Status": "active"
+}
+
+
+### 💰 PAYMENTS API
+
+
+### Get all payments
+GET {{baseUrl}}/Payments
+
+### Get overdue payments
+GET {{baseUrl}}/Payments/overdue
+
+### Get payments by lease
+GET {{baseUrl}}/Payments/lease/1
+
+### Get payments by tenant
+GET {{baseUrl}}/Payments/tenant/3
+
+### Get payment by ID
+GET {{baseUrl}}/Payments/1
+
+### Create payment record
+POST {{baseUrl}}/Payments
+Content-Type: application/json
+
+{
+  "LeaseID": 1,
+  "TenantID": 3,
+  "Amount": 35000,
+  "DueDate": "2024-03-01",
+  "PaymentMethod": "M-Pesa",
+  "TransactionID": "MP123456789"
+}
+
+### Update payment status
+PUT {{baseUrl}}/Payments/1/status
+Content-Type: application/json
+
+{
+  "Status": "paid",
+  "TransactionID": "MP123456789_CONFIRMED"
+}
+
+
+###  INCIDENTS API
+
+
+### Get all incidents
+GET {{baseUrl}}/incident
+
+### Get open incidents
+GET {{baseUrl}}/incident/open
+
+### Get incidents by tenant
+GET {{baseUrl}}/incident/tenant/3
+
+### Get incidents by unit
+GET {{baseUrl}}/incident/unit/1
+
+### Get incident by ID
+GET {{baseUrl}}/incident/1
+
+### Report incident
+POST {{baseUrl}}/incident
+Content-Type: application/json
+
+{
+  "TenantID": 3,
+  "UnitID": 1,
+  "Title": "Leaking Kitchen Faucet",
+  "Description": "The kitchen faucet has been leaking for 2 days, wasting water.",
+  "Category": "Plumbing",
+  "Priority": "high"
+}
+
+### Update incident status
+PUT {{baseUrl}}/incident/1
+Content-Type: application/json
+
+{
+  "Status": "in_progress",
+  "AssignedTo": 4,
+  "ResolutionNotes": "Plumber scheduled for tomorrow"
+}
+
+
+### 📊 DASHBOARD & REPORTS
+
+
+### Get owner dashboard
+GET {{baseUrl}}/dashboard/owner/2
+
+### Get tenant dashboard
+GET {{baseUrl}}/dashboard/tenant/3
+
+### Get monthly revenue report
+GET {{baseUrl}}/reports/revenue?month=3&year=2024
+
+### Get occupancy report
+GET {{baseUrl}}/reports/occupancy
+
+
+### 🔐 AUTHENTICATION (If implemented)
+
+
+### Register new user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "FirstName": "John",
+  "LastName": "Doe",
+  "Email": "john@example.com",
+  "Password": "secure123",
+  "PhoneNumber": "0712345678",
+  "UserType": "tenant"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "secure123"
+}
+
+### Get current user profile
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer YOUR_JWT_TOKEN
+
+
+### 🎯 TEST SCENARIOS
+
+
+### Scenario 1: Complete Rental Process
+# 1. Create owner
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "FirstName": "Sarah",
+  "LastName": "Owner",
+  "Email": "sarah.owner@email.com",
+  "PhoneNumber": "0711222333",
+  "Password": "ownerpass123",
+  "UserType": "owner"
+}
+
+###
+# 2. Owner creates property
+POST {{baseUrl}}/properties
+Content-Type: application/json
+
+{
+  "OwnerID": 5,
+  "PropertyName": "Green Valley Apartments",
+  "Address": "456 Koinange Street",
+  "City": "Nairobi",
+  "ZipCode": "00200"
+}
+
+###
+# 3. Owner adds unit to property
+POST {{baseUrl}}/units
+Content-Type: application/json
+
+{
+  "PropertyID": 2,
+  "UnitNumber": "B201",
+  "Bedrooms": 3,
+  "Bathrooms": 2,
+  "MonthlyRent": 45000,
+  "Description": "3-bedroom family apartment"
+}
+
+###
+# 4. Tenant registers
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "FirstName": "Mike",
+  "LastName": "Tenant",
+  "Email": "mike.tenant@email.com",
+  "PhoneNumber": "0722333444",
+  "Password": "tenantpass123",
+  "UserType": "tenant"
+}
+
+###
+# 5. Tenant books unit
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "TenantID": 6,
+  "UnitID": 2,
+  "MoveInDate": "2024-04-01",
+  "Notes": "Need parking space"
+}
+
+###
+# 6. Owner approves booking
+POST {{baseUrl}}/bookings/2/approve
+Content-Type: application/json
+
+{
+  "ApprovedBy": 5
+}
+
+###
+# 7. Create lease agreement
+POST {{baseUrl}}/leases
+Content-Type: application/json
+
+{
+  "BookingID": 2,
+  "StartDate": "2024-04-01",
+  "EndDate": "2025-03-31",
+  "MonthlyRent": 45000,
+  "SecurityDeposit": 90000
+}
+
+###
+# 8. Tenant makes first payment
+POST {{baseUrl}}/payments
+Content-Type: application/json
+
+{
+  "LeaseID": 2,
+  "TenantID": 6,
+  "Amount": 45000,
+  "DueDate": "2024-04-01",
+  "PaymentMethod": "Bank Transfer",
+  "TransactionID": "BT987654321"
+}
+
+###
+# 9. Tenant reports issue
+POST {{baseUrl}}/incidents
+Content-Type: application/json
+
+{
+  "TenantID": 6,
+  "UnitID": 2,
+  "Title": "Broken AC",
+  "Description": "Air conditioner not cooling properly",
+  "Category": "HVAC",
+  "Priority": "medium"
+}
+
+###
+# 10. Check tenant dashboard
+GET {{baseUrl}}/dashboard/tenant/6
+
+
+### 🧪 ERROR TESTING
+
+
+### Try to create duplicate email
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "FirstName": "Duplicate",
+  "LastName": "User",
+  "Email": "pj@gmail.com",  # Already exists
+  "PhoneNumber": "0799999999",
+  "Password": "1234567"
+}
+
+### Try to book unavailable unit
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "TenantID": 3,
+  "UnitID": 999,  # Non-existent unit
+  "MoveInDate": "2024-03-01"
+}
+
+### Try to update non-existent resource
+PUT {{baseUrl}}/users/9999
+Content-Type: application/json
+
+{
+  "FirstName": "Ghost"
+}
+
+### Missing required fields
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "TenantID": 3
+  // Missing UnitID and MoveInDate
+}
